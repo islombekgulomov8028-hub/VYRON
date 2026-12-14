@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VYRON</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body style="margin:0;background:rgb(6,6,6);font-family:Arial,sans-serif;">
+
+<nav style="
+    width:100%;
+    min-height:85px;
+    padding:0 7%;
+    box-sizing:border-box;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:#101010;
+    border-bottom:1px solid #b99738;
+">
+
+    <div style="display:flex;align-items:center;gap:12px;color:#d4af37;font-size:26px;font-weight:900;letter-spacing:4px;">
+        <a href="./index.html">
+            <img src="./vyron.png" style="width:100px;height:100px;object-fit:contain;">
+        </a>
+        VYRON
+    </div>
+
+    <div style="display:flex;align-items:center;gap:25px;flex-wrap:wrap;">
+
+        <a href="#cars" style="color:#ddd;text-decoration:none;">sport cars</a>
+
+        <a href="./moto.bike.html" style="color:#ddd;text-decoration:none;">motorbike</a>
+
+        <a href="./BIZHAQIMIZDA.HTML" style="color:#ddd;text-decoration:none;">Biz haqimizda</a>
+
+        <a href="./sing-in.html" style="color:#d4af37;text-decoration:none;border:1px solid #d4af37;border-radius:20px;padding:13px 22px;">Sing in</a>
+
+        <button id="cartBtn" style="
+            background:#d4af37;
+            color:black;
+            border:0;
+            padding:13px 20px;
+            border-radius:20px;
+            font-weight:bold;
+            cursor:pointer;
+        ">
+            🛒  (<span id="cartCount">0</span>)
+        </button>
+
+    </div>
+</nav>
+
+<br><br><br>
+
+<div style="margin-left:50%;">
+
+    <div class="line">
+        <input type="text" class="minVal" placeholder="Min narx">
+        <input type="text" class="maxVal" placeholder="Max narx">
+        <button class="btn4">Izlash</button>
+    </div>
+
+    <div class="line">
+        <button class="sortUp">arzon</button>
+        <button class="sortOrg">normal</button>
+        <button class="sortDown">qimmat</button>
+    </div>
+
+</div>
+
+<div class="box"></div>
+
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-brand">
+            <h2>VYRON</h2>
+            <p>Luxury. Power. Innovation.</p>
+        </div>
+
+        <div class="footer-links">
+            <h3>Menu</h3>
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Features</a>
+            <a href="#">Contact</a>
+        </div>
+
+        <div class="footer-links">
+            <h3>Services</h3>
+            <a href="#">Design</a>
+            <a href="#">Technology</a>
+            <a href="#">Support</a>
+        </div>
+
+        <div class="footer-contact">
+            <h3>Contact</h3>
+            <p>Andijon, Uzbekistan</p>
+            <p>+998 91 603 80 28</p>
+            <p>info@VYRON.uz</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 car.zone. All rights reserved.</p>
+    </div>
+
+</footer>
+
+
+<!-- SAVAT -->
+<div id="cartModal" style="
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.85);
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+">
+
+    <div style="
+        background:#171717;
+        color:white;
+        padding:25px;
+        width:500px;
+        max-width:90%;
+        max-height:80vh;
+        overflow:auto;
+        border:1px solid #d4af37;
+        border-radius:15px;
+    ">
+
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h2>Savat 🛒</h2>
+
+            <button onclick="closeCart()" style="background:red;color:white;border:0;padding:10px;cursor:pointer;">✖</button>
+        </div>
+
+        <div id="cartItems"></div>
+
+        <div id="cartTotal" style="background:#252525;padding:15px;margin-top:15px;border-radius:10px;"></div>
+
+    </div>
+</div>
+
+
+<!-- MAHSULOT MA'LUMOTI -->
+<div id="detailModal" style="
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.9);
+    justify-content:center;
+    align-items:center;
+    z-index:10000;
+">
+
+    <div style="
+        background:#171717;
+        color:white;
+        padding:25px;
+        width:450px;
+        max-width:90%;
+        max-height:85vh;
+        overflow:auto;
+        border:1px solid #d4af37;
+        border-radius:15px;
+    ">
+
+        <button onclick="closeDetails()" style="float:right;background:red;color:white;border:0;padding:10px;cursor:pointer;">✖</button>
+
+        <div id="productDetails"></div>
+
+    </div>
+</div>
+
+
+<script src="./moto.bike.js"></script>
+
+</body>
+</html>
